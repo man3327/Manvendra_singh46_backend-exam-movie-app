@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+<section class="card form-card">
+  <h1>Register</h1>
+  <form action="/register" method="POST" class="form-grid">
+    <label>Name
+      <input type="text" name="name" required>
+    </label>
+    <label>Username
+      <input type="text" name="username" required>
+    </label>
+    <label>Password
+      <input type="password" name="password" required>
+    </label>
+    <label>Gender
+      <select name="gender" required>
+        <option value="">Select gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+    </label>
+    <label>Ticket Number
+      <input type="number" name="ticketNumber" required>
+    </label>
+    <label>Row
+      <input type="text" name="row" required>
+    </label>
+    <button class="btn">Create account</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie App</title>
+  <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/movies" class="brand">Movie App</a>
+    <div class="nav-links">
+      <a href="/movies">Movies</a>
+      <% if (currentUser) { %>
+        <span class="user-name"><%= currentUser.name %></span>
+        <form action="/logout?_method=POST" method="POST" class="inline-form">
+          <button class="btn secondary">Logout</button>
+        </form>
+      <% } else { %>
+        <a href="/login" class="btn secondary">Login</a>
+        <a href="/register" class="btn">Register</a>
+      <% } %>
+    </div>
+  </nav>
+  <main class="container">
+    <% if (success && success.length) { %>
+      <div class="flash success"><%= success[0] %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="flash error"><%= error[0] %></div>
+    <% } %>

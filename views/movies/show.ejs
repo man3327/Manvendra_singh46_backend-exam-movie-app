@@ -1,0 +1,12 @@
+<%- include('../partials/header') %>
+<section class="card detail-card">
+  <h1><%= movie.movieName %></h1>
+  <p><strong>Duration:</strong> <%= movie.duration %> minutes</p>
+  <p><strong>Adult only:</strong> <%= movie.isAdult ? 'Yes' : 'No' %></p>
+  <p><strong>Created at:</strong> <%= movie.createdAt.toLocaleString() %></p>
+  <div class="card-actions">
+    <a href="/movies/<%= movie._id %>/edit" class="btn secondary">Edit</a>
+    <a href="/movies/<%= movie._id %>/delete" class="btn danger">Delete</a>
+  </div>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,10 @@
+<%- include('../partials/header') %>
+<section class="card form-card">
+  <h1>Delete Movie</h1>
+  <p>Are you sure you want to delete <strong><%= movie.movieName %></strong>?</p>
+  <form action="/movies/<%= movie._id %>?_method=DELETE" method="POST" class="card-actions">
+    <button class="btn danger">Yes, Delete</button>
+    <a href="/movies/<%= movie._id %>" class="btn secondary">Cancel</a>
+  </form>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+<section class="page-head">
+  <div>
+    <h1>Movies</h1>
+    <p>Read, update and delete movie records.</p>
+  </div>
+  <a href="/movies/new" class="btn">Add Movie</a>
+</section>
+<section class="grid">
+  <% if (!movies.length) { %>
+    <div class="card empty-state">No movies added yet.</div>
+  <% } %>
+  <% movies.forEach(movie => { %>
+    <article class="card">
+      <h2><%= movie.movieName %></h2>
+      <p><strong>Duration:</strong> <%= movie.duration %> min</p>
+      <p><strong>Adult:</strong> <%= movie.isAdult ? 'Yes' : 'No' %></p>
+      <p><strong>Created:</strong> <%= movie.createdAt.toDateString() %></p>
+      <div class="card-actions">
+        <a href="/movies/<%= movie._id %>" class="btn secondary">View</a>
+        <a href="/movies/<%= movie._id %>/edit" class="btn secondary">Edit</a>
+        <a href="/movies/<%= movie._id %>/delete" class="btn danger">Delete</a>
+      </div>
+    </article>
+  <% }) %>
+</section>
+<%- include('../partials/footer') %>

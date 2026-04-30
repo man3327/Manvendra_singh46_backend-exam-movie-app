@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<section class="card form-card">
+  <h1>Add Movie</h1>
+  <form action="/movies" method="POST" class="form-grid">
+    <label>Movie Name
+      <input type="text" name="movieName" required>
+    </label>
+    <label>Duration (minutes)
+      <input type="number" name="duration" min="1" required>
+    </label>
+    <label>Is Adult
+      <select name="isAdult" required>
+        <option value="">Select option</option>
+        <option value="true">Yes</option>
+        <option value="false">No</option>
+      </select>
+    </label>
+    <button class="btn">Save Movie</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>
